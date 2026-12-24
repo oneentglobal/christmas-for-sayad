@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murchukali — Christmas World</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101a18;color:#fff2d7;font-family:Georgia,serif}
+header{text-align:center;padding:12px 10px 8px}header small{letter-spacing:3px;color:#d8bd80;font:10px Arial}h1{font-size:clamp(25px,5vw,40px);font-weight:normal;margin:7px 0}.hud{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font:12px Arial;color:#e8d8b6}
+main{max-width:1000px;margin:auto;padding:8px 12px 24px}
+#game{position:relative;width:100%;height:min(68vh,590px);min-height:390px;border:3px solid #c9a76a;border-radius:18px;overflow:hidden;background:#243a32;box-shadow:0 14px 40px #0009}
+#world{position:absolute;inset:0;background:
+ linear-gradient(90deg,transparent 49.5%,#ffffff0a 50%,transparent 50.5%),
+ linear-gradient(#1b3442 0 18%,#304d40 18% 100%)}
+#night{position:absolute;inset:0 0 82%;background:linear-gradient(#15263d,#456477)}
+.moon{position:absolute;right:8%;top:3%;font-size:28px}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 2px),radial-gradient(#fff9 1px,transparent 2px);background-size:48px 55px,83px 73px;background-position:0 0,20px 30px;animation:snow 7s linear infinite;opacity:.7}
+@keyframes snow{to{background-position:0 160px,20px 190px}}
+.ground{position:absolute;inset:18% 0 0;background:#456b4b}
+.path{position:absolute;left:41%;top:42%;width:18%;height:58%;background:repeating-linear-gradient(0deg,#c5b28e 0 28px,#b4a27f 28px 31px);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.wall{position:absolute;left:16%;top:13%;width:68%;height:70%;border:8px solid #d3b37a;background:#614a39;box-shadow:inset 0 0 0 5px #3c3029,0 8px 22px #0007}
+.floor{position:absolute;left:16%;top:56%;width:68%;height:27%;background:repeating-linear-gradient(90deg,#8b6848 0 48px,#78563d 48px 51px);border-top:7px solid #d5b67b}
+.roof{position:absolute;left:10%;top:4%;width:80%;height:22%;background:#853c43;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 5px 0 #e5c88b)}
+.window{position:absolute;top:32%;width:10%;height:17%;background:#f8d88b;border:6px solid #e5c68b;box-shadow:0 0 22px #ffe4a0}.w1{left:23%}.w2{right:23%}
+.door{position:absolute;top:39%;left:45%;width:10%;height:44%;border:5px solid #e5c68b;background:#30231d;border-radius:40% 40% 0 0}
+.wreath{position:absolute;top:42%;left:48%;font-size:20px}
+.roomdoor{position:absolute;width:13%;height:20%;background:#38291f;border:4px solid #d6b77b;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff2d7;font:11px Arial;text-align:center;gap:4px}
+.roomdoor span{font-size:25px}.roomdoor small{font-size:9px;color:#e4d2ad}
+#kitchenDoor{left:20%;top:60%}#treeDoor{left:35%;top:60%}#ballroomDoor{left:51%;top:60%}#libraryDoor{left:67%;top:60%}
+#gardenDoor{left:3%;top:55%;width:12%;height:25%;background:#31533b}
+#diningDoor{right:3%;top:55%;width:12%;height:25%}
+.decor{position:absolute;font-size:clamp(25px,5vw,44px);filter:drop-shadow(0 3px 2px #0006)}
+#outsideTree{left:4%;bottom:8%}#snowman{right:5%;bottom:8%}#gift{right:19%;bottom:7%}
+#player{position:absolute;z-index:8;left:48%;top:87%;font-size:31px;transform:translate(-50%,-50%);transition:left .08s linear,top .08s linear;filter:drop-shadow(0 3px 2px #000)}
+#player em{display:block;text-align:center;font:9px Arial;background:#14231d;padding:2px 5px;border-radius:5px;font-style:normal}
+#prompt{position:absolute;z-index:9;bottom:9px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:30px;background:#14231eeF;border:1px solid #d7b878;font:11px Arial;white-space:nowrap;text-align:center}
+#scene{position:absolute;inset:0;z-index:4;display:none;background:linear-gradient(135deg,#76533a,#342b29);padding:20px;text-align:center}
+#scene.show{display:block}
+#scene h2{font-weight:normal;font-size:clamp(22px,5vw,34px);margin:8px}
+#scene p{font:14px Arial;line-height:1.5;max-width:500px;margin:8px auto}
+.bigart{font-size:clamp(75px,17vw,130px);margin:12px}
+#scene .smallbtn{background:#f0d18e;color:#352410;border:0;border-radius:12px;padding:11px 15px;margin:5px;font-weight:bold}
+#scene .close{background:#ffffff20;color:white;border:1px solid #ffffff70}
+#sceneStatus{min-height:22px;color:#ffe6a9;font:12px Arial}
+.controls{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px}
+.pad{display:grid;grid-template-columns:44px 44px 44px;grid-template-rows:38px 38px 38px;gap:4px}
+.pad button{border:1px solid #a18b60;border-radius:9px;background:#294638;color:white;font-size:18px}
+.pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}
+#use{background:linear-gradient(135deg,#ffe7a8,#c99748);color:#352410;border:0;border-radius:12px;padding:15px 22px;font-weight:bold;min-width:145px}
+#use:disabled{opacity:.35}
+.help{font:11px Arial;color:#cbbf9e;text-align:center}
+#letter{background:#f7e9cb;color:#392b20;padding:17px;border-radius:15px;margin-top:8px;line-height:1.6}
+</style></head>
+<body>
+<header><small>A CHRISTMAS WORLD MADE FOR MURCHUKALI</small><h1>❄️ The Christmas Mansion ❄️</h1><div class="hud"><span id="location">📍 Snowy courtyard</span><span id="tasks">✨ Tree: OFF · Cake: waiting</span></div></header>
+<main>
+<div id="game">
+<div id="world">
+<div id="night"></div><div class="moon">🌙</div><div class="ground"></div><div class="path"></div>
+<div class="roof"></div><div class="wall"></div><div class="floor"></div>
+<div class="window w1"></div><div class="window w2"></div><div class="door"></div><div class="wreath">🎀</div>
+<div class="roomdoor" id="kitchenDoor"><span>🍰</span>Kitchen<small>walk close + ENTER</small></div>
+<div class="roomdoor" id="treeDoor"><span>🎄</span>Tree Gallery<small>walk close + ENTER</small></div>
+<div class="roomdoor" id="ballroomDoor"><span>💃</span>Ballroom<small>walk close + ENTER</small></div>
+<div class="roomdoor" id="libraryDoor"><span>📚</span>Library<small>walk close + ENTER</small></div>
+<div class="roomdoor" id="gardenDoor"><span>🌨️</span>Garden<small>walk close + ENTER</small></div>
+<div class="roomdoor" id="diningDoor"><span>🍽️</span>Dining<small>walk close + ENTER</small></div>
+<div class="decor" id="outsideTree">🌲</div><div class="decor" id="snowman">⛄</div><div class="decor" id="gift">🎁</div>
+<div id="player">🧑🏻‍🍳<em>YOU</em></div><div class="snow"></div>
+</div>
+<div id="scene">
+<h2 id="sceneTitle"></h2><div class="bigart" id="art"></div><p id="sceneText"></p>
+<div id="sceneActions"></div><div id="sceneStatus"></div>
+<button class="smallbtn close" onclick="leaveScene()">← Walk back outside</button>
+</div>
+<div id="prompt">Use the arrows to walk around. Find the front entrance!</div>
+</div>
+<div class="controls">
+<div class="pad"><button class="up" onclick="move(0,-1)">▲</button><button class="left" onclick="move(-1,0)">◀</button><button class="down" onclick="move(0,1)">▼</button><button class="right" onclick="move(1,0)">▶</button></div>
+<button id="use" onclick="interact()" disabled>ENTER / INTERACT</button>
+</div>
+<div class="help">Move with the arrows or keyboard WASD / arrow keys. Walk right up to a doorway or object; the action button will activate nearby things.</div>
+<div id="letter"><b>Little note:</b> You are free to wander. There are no room menus—walk to a place and interact when you get close. ❤️</div>
+</main>
+<script>
+const player=document.getElementById('player'),promptBox=document.getElementById('prompt'),useBtn=document.getElementById('use');
+let px=49,py=88,near=null,treeOn=false,frosted=false,candles=false,cut=false,sceneOpen=false;
+const targets=[
+ {id:'front',x:50,y:51,r:12,label:'Front entrance',action:'enter'},
+ {id:'kitchen',x:26,y:70,r:11,label:'Kitchen door',action:'kitchen'},
+ {id:'tree',x:41,y:70,r:11,label:'Christmas tree gallery',action:'tree'},
+ {id:'ballroom',x:57,y:70,r:11,label:'Ballroom door',action:'ballroom'},
+ {id:'library',x:73,y:70,r:11,label:'Library door',action:'library'},
+ {id:'garden',x:9,y:66,r:12,label:'Snow garden',action:'garden'},
+ {id:'dining',x:91,y:66,r:12,label:'Dining hall',action:'dining'},
+ {id:'pine',x:9,y:85,r:12,label:'Snowy pine tree',action:'pine'},
+ {id:'present',x:81,y:86,r:12,label:'A hidden present',action:'present'}
+];
+function render(){player.style.left=px+'%';player.style.top=py+'%';let best=null,dist=999;
+ for(const t of targets){let d=Math.hypot(px-t.x,py-t.y);if(d<t.r&&d<dist){best=t;dist=d}}
+ near=best;useBtn.disabled=!near;promptBox.textContent=near?`Near ${near.label} — tap ENTER / INTERACT`:'Walk around and explore. Get close to a doorway or object.';
+}
+function move(dx,dy){if(sceneOpen)return;px=Math.max(3,Math.min(97,px+dx*3.3));py=Math.max(23,Math.min(95,py+dy*3.3));render()}
+function interact(){if(!near||sceneOpen)return;let a=near.action;
+ if(a==='enter'){document.getElementById('location').textContent='📍 Mansion entrance';showScene('Welcome to the mansion!','🏰','The grand doors open. Inside, warm golden halls lead to the kitchen, gallery, ballroom, library and dining hall. You can wander around the mansion map.','<button class="smallbtn" onclick="leaveScene()">Step into the mansion</button>');}
+ if(a==='kitchen')showScene('The Grand Kitchen','🍰','A cake is waiting on the counter. Decorate it, light the candles and cut a slice.','<button class="smallbtn" onclick="frost()">Add frosting ✨</button><button class="smallbtn" onclick="lightCake()">Light candles 🕯️</button><button class="smallbtn" onclick="cutCake()">Cut the cake 🍰</button>');
+ if(a==='tree')showScene('Christmas Tree Gallery','🎄','The Christmas tree is completely dark. Find the switch and turn on the lights!','<button class="smallbtn" onclick="switchTree()">Switch ON the lights ✨</button>');
+ if(a==='ballroom')showScene('The Ballroom','💃','The grand ballroom is quiet. Start the music and dance!','<button class="smallbtn" onclick="dance()">Start music & dance 🎶</button>');
+ if(a==='library')showScene('The Little Library','📚','A note is tucked inside a Christmas story: “The best adventures are the ones that make us laugh.”');
+ if(a==='garden')showScene('The Snow Garden','🌨️','Snowflakes drift over the garden path. A little winter wish is waiting here. Make a wish! ✨');
+ if(a==='dining')showScene('The Dining Hall','🍽️','A festive table is ready with hot chocolate, cookies and a cosy place to sit. ☕🍪');
+ if(a==='pine')showScene('Snowy Courtyard','🌲','The little pine tree is covered in snow. The big Christmas tree is waiting inside the gallery.');
+ if(a==='present')showScene('A hidden present!','🎁','You found a tiny Christmas surprise tucked beside the snow. +100 imaginary festive points!');
+}
+function showScene(title,art,txt,actions=''){sceneOpen=true;document.getElementById('sceneTitle').textContent=title;document.getElementById('art').textContent=art;document.getElementById('sceneText').textContent=txt;document.getElementById('sceneActions').innerHTML=actions;document.getElementById('sceneStatus').textContent='';document.getElementById('scene').classList.add('show');promptBox.textContent='';useBtn.disabled=true;}
+function leaveScene(){document.getElementById('scene').classList.remove('show');sceneOpen=false;document.getElementById('location').textContent='📍 Exploring the mansion grounds';render()}
+function setStatus(t){document.getElementById('sceneStatus').textContent=t;document.getElementById('tasks').textContent=`✨ Tree: ${treeOn?'ON':'OFF'} · Cake: ${cut?'served':frosted?'decorated':'waiting'}`;}
+function frost(){frosted=true;document.getElementById('art').textContent='🍰';setStatus('Frosting added! The cake is decorated with sprinkles.')}
+function lightCake(){if(!frosted){setStatus('Add frosting first, then light the candles!');return}candles=true;setStatus('🕯️ 🕯️ 🕯️ Candles are glowing! Make a wish.')}
+function cutCake(){if(!frosted){setStatus('Decorate the cake before cutting it!');return}if(!candles){setStatus('Light the candles first!');return}cut=true;document.getElementById('art').textContent='🍰🍰';setStatus('Slice! Two pieces, one for each of you. Cake quest complete!')}
+function switchTree(){treeOn=true;document.getElementById('art').textContent='🎄✨';setStatus('CLICK! The whole tree lights up with colourful fairy lights!');document.getElementById('tasks').textContent='✨ Tree: ON · Cake: '+(cut?'served':frosted?'decorated':'waiting')}
+function dance(){document.getElementById('art').textContent='💃🏻🕺🏻';setStatus('Music ON! The characters are dancing!')}
+document.addEventListener('keydown',e=>{if(['ArrowUp','w','W'].includes(e.key)){e.preventDefault();move(0,-1)}if(['ArrowDown','s','S'].includes(e.key)){e.preventDefault();move(0,1)}if(['ArrowLeft','a','A'].includes(e.key)){e.preventDefault();move(-1,0)}if(['ArrowRight','d','D'].includes(e.key)){e.preventDefault();move(1,0)}if(e.key==='Enter'||e.key===' '){e.preventDefault();interact()}});
+render();
+</script></body></html>
