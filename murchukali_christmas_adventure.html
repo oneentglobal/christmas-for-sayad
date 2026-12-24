@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d18">
+<title>Murchukali's Christmas Adventure</title>
+<style>
+:root{--gold:#f4d58b;--cream:#fff4dc;--red:#a93b4a;--green:#183b2b}
+*{box-sizing:border-box}body{margin:0;background:#0d1713;color:var(--cream);font-family:Georgia,serif}
+button{font:600 14px Arial;border:0;border-radius:14px;padding:12px 16px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.top{max-width:1050px;margin:auto;padding:18px 14px 8px}.brand{text-align:center;color:var(--gold);letter-spacing:3px;font:11px Arial;text-transform:uppercase}
+h1{text-align:center;font-size:clamp(30px,7vw,54px);font-weight:normal;margin:10px 0 4px}.sub{text-align:center;color:#d6d0bd;margin:0 0 14px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#17271f;border:1px solid #826b3c;border-radius:16px;padding:10px 13px;font:12px Arial}
+.gold{background:linear-gradient(135deg,#ffe7a8,#c99748);color:#33230d}.soft{background:#ffffff16;border:1px solid #ffffff50;color:#fff}
+.gamewrap{max-width:1050px;margin:auto;padding:10px 14px 28px}
+.world{position:relative;overflow:hidden;border:3px solid #c6a15e;border-radius:22px;background:#1c3b2b;box-shadow:0 18px 55px #0009}
+.worldhead{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 14px;background:#101c17;color:#f7e5bd}
+.worldhead b{font-weight:normal;font-size:20px}.worldhead small{color:#c8c0ac;font:11px Arial}
+.map{position:relative;min-height:440px;aspect-ratio:1.55/1;background:
+ radial-gradient(ellipse at 50% 75%,#e9f2ed 0 7%,transparent 8%),
+ linear-gradient(180deg,#162e44 0 35%,#6f9a75 35% 100%);isolation:isolate}
+.sky{position:absolute;inset:0 0 62% 0;background:linear-gradient(#152b43,#54768a);z-index:-1}
+.moon{position:absolute;right:12%;top:9%;font-size:36px;filter:drop-shadow(0 0 16px #fff2b2)}
+.mountain{position:absolute;bottom:55%;font-size:clamp(55px,11vw,100px);opacity:.6}
+.house{position:absolute;left:30%;top:24%;width:42%;height:46%;background:#573b2d;border:5px solid #d3ae76;border-radius:9px 9px 3px 3px;box-shadow:0 10px 0 #35251e}
+.roof{position:absolute;left:-8%;top:-25%;width:116%;height:42%;background:#8e3541;clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:5px solid #e8c77e}
+.housewindow{position:absolute;top:24%;width:17%;height:23%;background:#203e53;border:4px solid #e8c77e;box-shadow:0 0 18px #ffe49a55}
+.housewindow.left{left:12%}.housewindow.right{right:12%}
+.door{position:absolute;bottom:0;left:41%;width:18%;height:43%;background:#2a211c;border:4px solid #d7b36f;border-radius:12px 12px 0 0}
+.wreath{position:absolute;top:8%;left:46%;font-size:19px}
+.path{position:absolute;left:43%;top:68%;width:14%;height:32%;background:repeating-linear-gradient(0deg,#c6b99c 0 22px,#b2a17f 22px 25px);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.treeoutside{position:absolute;left:9%;bottom:13%;font-size:clamp(45px,8vw,78px);filter:drop-shadow(0 0 10px #ffe9a2)}
+.snowman{position:absolute;right:10%;bottom:14%;font-size:clamp(38px,7vw,65px)}
+.gift{position:absolute;right:26%;bottom:9%;font-size:30px}
+.sign{position:absolute;left:5%;top:7%;font:11px Arial;color:#f8e8c4;background:#17231dcc;padding:8px 10px;border-radius:8px}
+.avatar{position:absolute;left:49%;top:78%;font-size:34px;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 2px #0008);transition:left .16s,top .16s;z-index:5}
+.avatar .name{display:block;text-align:center;font:9px Arial;background:#15231c;color:white;border-radius:7px;padding:2px 5px}
+.hint{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);background:#101b16e8;border:1px solid #d7b56d;border-radius:30px;padding:8px 12px;font:11px Arial;white-space:nowrap;z-index:6}
+.map.interior{background:linear-gradient(135deg,#654b3b,#9b7856 45%,#47382f);min-height:440px}
+.interior .sky{display:none}
+.roomgrid{position:absolute;inset:7% 6%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:10px}
+.roomdoor{border:2px solid #e3c68d;background:linear-gradient(145deg,#4c332b,#2c2925);border-radius:13px;color:#fff4dc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;box-shadow:inset 0 0 25px #0007}
+.roomdoor span{font-size:clamp(28px,5vw,48px)}.roomdoor small{font:11px Arial;color:#e9d9ba}
+.roomdoor.visited{border-color:#ffe69b;box-shadow:0 0 18px #ffdb8255,inset 0 0 25px #0007}
+.roomdoor.selected{outline:3px solid #fff0ba}
+.controls{display:flex;justify-content:center;align-items:center;gap:12px;padding:13px;background:#14231c;flex-wrap:wrap}
+.dpad{display:grid;grid-template-columns:44px 44px 44px;grid-template-rows:38px 38px 38px;gap:4px}
+.dpad button{padding:4px;border-radius:10px;background:#314a3c;color:white;border:1px solid #8a9b7e}
+.dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}
+.action{min-width:130px;min-height:48px}
+.story{margin-top:14px;background:#f6e8cb;color:#392a1d;border-radius:18px;padding:18px;min-height:150px}
+.story h2{font-weight:normal;font-size:27px;margin:0 0 7px}.story p{line-height:1.6;margin:6px 0 12px}
+.story .actions{display:flex;gap:8px;flex-wrap:wrap}
+.cakeplate{font-size:80px;text-align:center;padding:8px;transition:transform .3s}
+.cakeplate.cut{transform:scale(.9) rotate(-4deg)}
+.candles{font-size:25px;letter-spacing:7px;text-align:center;min-height:35px}
+.treeart{font-size:100px;text-align:center;filter:grayscale(1) brightness(.55);transition:filter .5s}
+.treeart.lit{filter:drop-shadow(0 0 22px #ffe28a) brightness(1.25)}
+.bulbs{display:flex;justify-content:center;gap:10px;font-size:22px;opacity:0;transition:opacity .5s}.bulbs.on{opacity:1}
+.progress{height:8px;background:#d5c5a7;border-radius:9px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;width:0;background:#a93b4a;transition:width .3s}
+.note{color:#76552c;font:12px Arial}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.flake{position:absolute;top:-20px;color:#fff;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh) translateX(25px);opacity:.1}}
+@media(max-width:600px){.map{min-height:390px}.house{left:25%;width:50%}.roomgrid{inset:5% 4%;gap:7px}.roomdoor small{font-size:9px}.worldhead b{font-size:17px}.hint{font-size:9px}.story{padding:15px}}
+</style></head>
+<body><div id="snow"></div>
+<header class="top"><div class="brand">A tiny winter adventure made just for you</div><h1>Murchukali's Christmas Quest 🎄</h1><p class="sub">Explore the snowy grounds, enter the mansion and unlock its Christmas surprises.</p>
+<div class="hud"><span id="where">📍 Outside · Snowy Courtyard</span><span id="quests">✨ 0 / 3 Christmas quests complete</span><button class="soft" onclick="showLetter()">Open letter 💌</button></div></header>
+<main class="gamewrap">
+<section class="world"><div class="worldhead"><b id="sceneTitle">❄️ The Snowy Courtyard</b><small id="sceneTip">Move around · find the glowing door</small></div>
+<div class="map" id="map">
+<div class="sky"></div><div class="moon">🌙</div><div class="mountain" style="left:4%">🏔️</div><div class="mountain" style="right:2%">🏔️</div>
+<div class="sign" id="sign">MURCHUKALI'S WINTER ESTATE</div>
+<div class="house" id="house"><div class="roof"></div><div class="housewindow left"></div><div class="housewindow right"></div><div class="wreath">🎀</div><div class="door"></div></div>
+<div class="path"></div><div class="treeoutside" id="outsideTree">🌲</div><div class="snowman">⛄</div><div class="gift">🎁</div>
+<div class="avatar" id="avatar">🧑🏻‍🍳<span class="name">YOU</span></div>
+<div class="hint" id="hint">Walk to the mansion door, then tap ENTER</div>
+</div>
+<div class="controls" id="controls"><div class="dpad">
+<button class="up" onclick="move(0,-1)">▲</button><button class="left" onclick="move(-1,0)">◀</button><button class="down" onclick="move(0,1)">▼</button><button class="right" onclick="move(1,0)">▶</button></div>
+<button class="gold action" id="actionBtn" onclick="interact()">ENTER / INTERACT ✨</button>
+<span class="note">You can also use keyboard arrows / WASD</span></div></section>
+<section class="story" id="story"><h2>Welcome to the winter estate!</h2><p>It's Christmas Eve. Snow is falling, the mansion windows are dark, and a little present is waiting outside. Use the arrows to walk around. Find the front door and enter your Christmas world.</p><div class="progress"><i id="questbar"></i></div><div class="actions"><button class="gold" onclick="showQuest()">What should I do?</button><button class="soft" onclick="showLetter()">Read the letter 💌</button></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let zone='outside',x=49,y=79,near=null,treeLit=false,cakeDecorated=false,cakeCut=false,quests=new Set(),room='hub',raceTicks=0;
+const rooms=[['kitchen','🍰','Grand Kitchen'],['gallery','🎄','Christmas Gallery'],['ballroom','💃','Ballroom'],['dining','🍽️','Dining Hall'],['library','📚','Little Library'],['garden','❄️','Snow Garden']];
+function status(){ $('quests').textContent=`✨ ${quests.size} / 3 Christmas quests complete`; $('questbar').style.width=(quests.size/3*100)+'%'; }
+function tell(title,msg,buttons=''){ $('story').innerHTML=`<h2>${title}</h2><p>${msg}</p><div class="actions">${buttons}</div><div class="progress"><i style="width:${quests.size/3*100}%"></i></div><div class="note">${quests.size}/3 main Christmas quests complete</div>`; }
+function avatar(){ $('avatar').style.left=x+'%';$('avatar').style.top=y+'%'; }
+function setNear(n,hint){near=n;$('hint').textContent=hint;}
+function move(dx,dy){
+ if(zone==='outside'){x=Math.max(5,Math.min(94,x+dx*5));y=Math.max(8,Math.min(92,y+dy*5));
+   if(y<66&&x>25&&x<76)setNear('door','You found the front door! Tap ENTER');
+   else if(x<22&&y>65)setNear('tree','A little snowy tree. Tap INTERACT');
+   else if(x>70&&y>65)setNear('gift','A present is tucked in the snow. Tap INTERACT');
+   else setNear(null,'Explore the snowy courtyard');
+ }else if(zone==='inside'){
+   x=Math.max(10,Math.min(90,x+dx*8));y=Math.max(12,Math.min(88,y+dy*8));
+   const idx=Math.min(5,Math.max(0,Math.floor((x-10)/27)+ (y>52?3:0)));
+   setNear(rooms[idx][0],'Near '+rooms[idx][2]+'. Tap INTERACT');
+ }
+ avatar();
+}
+function enterInterior(){
+ zone='inside';room='hub';x=50;y=84;$('where').textContent='📍 Inside · Mansion Hall';$('sceneTitle').textContent='🏰 The Grand Entrance Hall';$('sceneTip').textContent='Walk around and choose a room';$('map').classList.add('interior');
+ $('map').innerHTML=`<div class="roomgrid">${rooms.map(r=>`<button class="roomdoor" id="door-${r[0]}" onclick="visit('${r[0]}')"><span>${r[1]}</span><b>${r[2]}</b><small>Walk in / interact</small></button>`).join('')}</div><div class="avatar" id="avatar">🧑🏻‍🍳<span class="name">YOU</span></div><div class="hint" id="hint">Choose a room to explore</div>`;
+ $('controls').innerHTML=`<div class="dpad"><button class="up" onclick="move(0,-1)">▲</button><button class="left" onclick="move(-1,0)">◀</button><button class="down" onclick="move(0,1)">▼</button><button class="right" onclick="move(1,0)">▶</button></div><button class="gold action" onclick="interact()">INTERACT ✨</button><button class="soft" onclick="goOutside()">Go outside ❄️</button>`;
+ avatar();tell('You made it inside!','The hall is huge, but the Christmas lights are still off. Walk around with the arrows or tap a doorway to explore each room.');
+}
+function goOutside(){zone='outside';x=49;y=79;$('where').textContent='📍 Outside · Snowy Courtyard';$('sceneTitle').textContent='❄️ The Snowy Courtyard';$('sceneTip').textContent='Find the front door';$('map').classList.remove('interior');$('map').innerHTML=`<div class="sky"></div><div class="moon">🌙</div><div class="mountain" style="left:4%">🏔️</div><div class="mountain" style="right:2%">🏔️</div><div class="sign">MURCHUKALI'S WINTER ESTATE</div><div class="house"><div class="roof"></div><div class="housewindow left"></div><div class="housewindow right"></div><div class="wreath">🎀</div><div class="door"></div></div><div class="path"></div><div class="treeoutside" id="outsideTree">🌲</div><div class="snowman">⛄</div><div class="gift">🎁</div><div class="avatar" id="avatar">🧑🏻‍🍳<span class="name">YOU</span></div><div class="hint" id="hint">Walk to the mansion door, then tap ENTER</div>`;$('controls').innerHTML=`<div class="dpad"><button class="up" onclick="move(0,-1)">▲</button><button class="left" onclick="move(-1,0)">◀</button><button class="down" onclick="move(0,1)">▼</button><button class="right" onclick="move(1,0)">▶</button></div><button class="gold action" onclick="interact()">ENTER / INTERACT ✨</button><span class="note">Keyboard arrows / WASD also work</span>`;avatar();}
+function interact(){if(zone==='outside'){if(near==='door')enterInterior();else if(near==='tree')tell('Snowy little tree','This tree is waiting for its big moment. The main Christmas tree is inside the gallery.');else if(near==='gift')tell('A little present! 🎁','You found a tiny Christmas gift: +100 imaginary festive points.');else tell('Keep exploring!','Walk around the courtyard and find the mansion entrance.');}else if(near)visit(near);else tell('Choose a room','Move around the hall or tap any doorway to enter a room.');}
+function visit(id){zone='room';room=id;$('where').textContent='📍 Inside · '+rooms.find(r=>r[0]===id)[2];$('sceneTitle').textContent=rooms.find(r=>r[0]===id)[2];$('sceneTip').textContent='Explore the room and try its activity';$('map').classList.add('interior');$('map').innerHTML=`<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#b68b57,#513a30);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff0cf"><div style="font-size:clamp(80px,18vw,150px)" id="roomArt">${rooms.find(r=>r[0]===id)[1]}</div><div style="font-size:13px;letter-spacing:2px">${rooms.find(r=>r[0]===id)[2].toUpperCase()}</div><div class="avatar" id="avatar" style="left:50%;top:85%">🧑🏻‍🍳<span class="name">YOU</span></div></div>`; $('controls').innerHTML=`<button class="soft" onclick="enterInterior()">← Back to mansion hall</button><button class="gold action" onclick="roomAction('${id}')">INTERACT ✨</button>`;roomAction(id);}
+function roomAction(id){
+ if(id==='kitchen')tell('🍰 The Grand Kitchen','A cake is waiting on the counter. First add frosting, then light the candles, then cut it!<div class="cakeplate" id="cake">🎂</div><div class="candles" id="candles">　　</div><div class="actions"><button class="gold" onclick="frostCake()">Add frosting ✨</button><button class="soft" onclick="lightCandles()">Light candles 🕯️</button><button class="soft" onclick="sliceCake()">Cut the cake 🔪</button></div><p class="note" id="cakeStatus">Cake not decorated yet.</p>');
+ if(id==='gallery')tell('🎄 The Christmas Gallery','The tree is completely dark. No lights, no sparkle. It is your job to switch them on!<div class="treeart" id="bigTree">🎄</div><div class="bulbs" id="bulbs">🔴 🟡 🔵 🟢 🔴 🟡 🔵</div><div class="actions"><button class="gold" onclick="switchTree()">Switch ON the tree lights ✨</button></div><p class="note" id="treeStatus">Power: OFF</p>');
+ if(id==='ballroom')tell('💃 The Ballroom','A grand ballroom with a shiny floor. Tap the music switch and make the characters dance!<div style="font-size:55px;text-align:center" id="dancers">🧑🏻‍🍳　👩🏻‍🍳</div><div class="actions"><button class="gold" onclick="danceNow()">Start the dance 🎶</button></div><p class="note" id="danceStatus">Music: OFF</p>');
+ if(id==='dining')tell('🍽️ The Dining Hall','A candlelit table is set for two. There is hot chocolate, cookies and one extra-large slice of cake. ☕🍪');
+ if(id==='library')tell('📚 The Little Library','You find a little note tucked inside a Christmas story: “The best adventures are the ones that make us laugh.” 💌');
+ if(id==='garden')tell('❄️ The Snow Garden','You step into a quiet winter garden. Snowflakes land on the little path, and the whole place feels magical. Make a winter wish! 🌟');
+}
+function frostCake(){cakeDecorated=true;$('cake').textContent='🍰';$('cakeStatus').textContent='Frosting and sprinkles added! The cake looks delicious. ✨';}
+function lightCandles(){if(!cakeDecorated){$('cakeStatus').textContent='Decorate the cake first, then light the candles!';return;}$('candles').textContent='🕯️ 🕯️ 🕯️';$('cakeStatus').textContent='The candles are glowing! Make a Christmas wish. 🕯️';}
+function sliceCake(){if(!cakeDecorated){$('cakeStatus').textContent='The cake needs frosting before we cut it!';return;}cakeCut=true;$('cake').textContent='🍰　🍰';$('cake').classList.add('cut');$('cakeStatus').textContent='Slice! Two pieces, one for each of us. Cake quest complete!';quests.add('cake');status();}
+function switchTree(){treeLit=true;$('bigTree').classList.add('lit');$('bigTree').textContent='🎄';$('bulbs').classList.add('on');$('treeStatus').textContent='Power: ON · All lights glowing! ✨';quests.add('tree');status();}
+function danceNow(){ $('dancers').textContent='💃🏻　🕺🏻　✨';$('danceStatus').textContent='Music: ON · Dance party started!';}
+function showQuest(){tell('Your Christmas quest ✨','1. Explore the snowy courtyard and enter the mansion. 2. Visit the kitchen: frost, light and cut the cake. 3. Visit the gallery and switch on the Christmas tree. 4. Explore the other rooms and open your letter.');}
+function showLetter(){tell('Merry Christmas, Murchukali ❤️','I hope your day is full of warmth, laughter and little surprises. I made this tiny winter world so you could explore, play and find a few happy moments. May your Christmas be cosy, bright and full of joy. — Your Christmas surprise 💌');}
+document.addEventListener('keydown',e=>{if(['ArrowUp','w','W'].includes(e.key))move(0,-1);if(['ArrowDown','s','S'].includes(e.key))move(0,1);if(['ArrowLeft','a','A'].includes(e.key))move(-1,0);if(['ArrowRight','d','D'].includes(e.key))move(1,0);if(e.key==='Enter'||e.key===' ')interact();});
+for(let i=0;i<50;i++){let f=document.createElement('span');f.className='flake';f.textContent=i%4?'❄':'·';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*15)+'s';$('snow').appendChild(f)}
+avatar();status();
+</script></body></html>
